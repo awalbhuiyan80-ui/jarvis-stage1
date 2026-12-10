@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>JARVIS — Personal AI</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--line:#26344d;--muted:#9aabc5;--blue:#6ca8ff;--cyan:#66e0df}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% -10%,#20365c 0,#090d18 48%);font:15px system-ui,-apple-system,Segoe UI,sans-serif;color:#eef4ff;min-height:100vh}
+header{padding:22px 18px 14px;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:auto}
+.brand{font-weight:800;letter-spacing:.18em;font-size:19px}.sub{font-size:11px;color:var(--muted);letter-spacing:.12em}
+main{max-width:760px;margin:auto;padding:8px 16px 40px}.orb-wrap{display:flex;justify-content:center;padding:12px 0 20px}
+.orb{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#c3f8ff,#4a9ce9 28%,#243e77 58%,#10182d 75%);box-shadow:0 0 30px #438ce877,0 0 80px #438ce833;display:grid;place-items:center;border:1px solid #9bdcff88}
+.orb span{font-size:35px;font-weight:300;color:#071329}
+h1{font-size:25px;text-align:center;margin:0 0 5px} .center{text-align:center;color:var(--muted);margin:0 0 20px}
+.card{background:#111a2beF;border:1px solid var(--line);border-radius:18px;padding:15px;margin:12px 0;box-shadow:0 12px 35px #0003}
+.card h2{font-size:15px;margin:0 0 12px;color:#dceaff}.row{display:flex;gap:9px;align-items:center}.row>*{min-width:0}
+input,textarea,select{width:100%;background:#091222;border:1px solid #30415e;border-radius:12px;padding:12px;color:#fff;font:inherit;outline:none}
+textarea{resize:vertical;min-height:76px}button{border:0;border-radius:12px;padding:11px 14px;background:linear-gradient(135deg,#4c91ef,#3471c8);color:white;font-weight:700;font-size:13px;cursor:pointer}
+button.secondary{background:#202d43;border:1px solid #354966}button.ghost{background:transparent;border:1px solid #354966;color:#cfe1ff}
+button:disabled{opacity:.45}.small{font-size:12px;color:var(--muted);line-height:1.5}.chatlog{height:210px;overflow:auto;background:#091222;border:1px solid #263650;border-radius:12px;padding:10px;margin-bottom:10px}
+.msg{padding:9px 11px;border-radius:12px;margin:7px 0;max-width:90%;white-space:pre-wrap;line-height:1.4}.user{background:#244b7d;margin-left:auto}.jarvis{background:#1a2940}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.tile{background:#0d1728;border:1px solid #2b3d59;border-radius:13px;padding:12px;text-align:left}.tile b{display:block;margin-bottom:4px}.tile span{font-size:11px;color:var(--muted)}
+.item{padding:10px;border:1px solid #2a3a54;border-radius:12px;margin:8px 0;background:#0b1424}.item p{white-space:pre-wrap;margin:7px 0}.tag{font-size:10px;color:#9bdcff;letter-spacing:.1em}
+footer{text-align:center;color:#71839e;font-size:11px;padding:15px}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">JARVIS</div><div class="sub">PERSONAL AI · STAGE 1</div></div><button class="ghost" id="privacyBtn">Privacy</button></header>
+<main>
+<div class="orb-wrap"><div class="orb"><span>J</span></div></div>
+<h1>Good to see you.</h1><p class="center">Your personal command centre is ready.</p>
+<section class="card">
+<h2>Talk to JARVIS</h2>
+<div class="chatlog" id="chatlog" aria-live="polite"><div class="msg jarvis">Hello. I'm JARVIS. Stage 1 is running on this device. Try “help”, “make a caption”, or “remember …”.</div></div>
+<div class="row"><input id="message" placeholder="Type a command…" autocomplete="off"><button id="send">Send</button></div>
+<div class="row" style="margin-top:9px"><button class="secondary" id="voice">🎙 Voice</button><button class="secondary" id="speak">🔊 Read reply</button><button class="ghost" id="clearChat">Clear chat</button></div>
+<p class="small" id="voiceStatus">Voice recognition depends on Android browser support and may require internet.</p>
+</section>
+<section class="card">
+<h2>Quick actions</h2>
+<div class="grid">
+<button class="tile" data-cmd="help"><b>✦ Assistant help</b><span>See available commands</span></button>
+<button class="tile" data-cmd="make a product caption"><b>▣ Product caption</b><span>Prepare a sales post</span></button>
+<button class="tile" data-cmd="create a marketplace listing"><b>◇ Marketplace listing</b><span>Draft a listing</span></button>
+<button class="tile" data-cmd="show my approvals"><b>✓ Approval centre</b><span>Review pending actions</span></button>
+<button class="tile" data-cmd="show my memory"><b>◉ My memory</b><span>View saved preferences</span></button>
+<button class="tile" data-cmd="business workspace"><b>▤ Business workspace</b><span>Shop assistant tools</span></button>
+</div>
+</section>
+<section class="card" id="workspace">
+<h2>Product content workspace</h2>
+<label class="small">Product name / model</label><input id="product" placeholder="e.g. Iris Ohyama refrigerator">
+<label class="small">Price (JPY)</label><input id="price" placeholder="e.g. 14000" inputmode="numeric">
+<label class="small">Known condition / details</label><textarea id="details" placeholder="Only enter details you have verified."></textarea>
+<div class="row" style="margin-top:10px"><button id="caption">Create caption draft</button><button class="secondary" id="listing">Create listing draft</button></div>
+<p class="small">Drafts are generated from the information you enter. JARVIS will not invent missing specifications.</p>
+</section>
+<section class="card">
+<h2>Approval centre</h2><p class="small">Nothing is published or sent automatically in Stage 1. Draft an action and review it here.</p>
+<div id="approvals"><p class="small">No pending approvals.</p></div>
+</section>
+<section class="card">
+<h2>Local memory</h2>
+<div class="row"><input id="memoryInput" placeholder="Tell JARVIS to remember…"><button id="remember">Save</button></div>
+<div id="memoryList" class="small" style="margin-top:10px"></div>
+</section>
+</main>
+<footer>JARVIS Stage 1 · Local prototype · Not connected to social accounts</footer>
+<script>
+const $=id=>document.getElementById(id);
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('jarvis_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('jarvis_'+k,JSON.stringify(v));
+let lastReply="Hello. I'm JARVIS.";
+function addMsg(text,who){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;$('chatlog').appendChild(el);$('chatlog').scrollTop=$('chatlog').scrollHeight;if(who==='jarvis')lastReply=text}
+function reply(text){addMsg(text,'jarvis')}
+function makeApproval(title,body){let a=get('approvals',[]);a.unshift({id:Date.now(),title,body,status:'Waiting for your approval'});put('approvals',a);renderApprovals();reply('I prepared a draft for your review. Nothing has been published or sent. Please review it in Approval centre.')}
+function help(){return "I can currently: save local memories; create product caption and marketplace listing drafts; show pending approvals; and explain the Stage 1 workspace. Online AI, account connections and automatic publishing are not connected yet."}
+function runCommand(raw){const c=raw.trim();if(!c)return;addMsg(c,'user');const low=c.toLowerCase();
+if(low==='help'||low.includes('what can you do'))return reply(help());
+if(low.startsWith('remember ')){const m=get('memory',[]);m.unshift(c.slice(9));put('memory',m);renderMemory();return reply('Saved locally on this device. You can review or clear it in Local memory.')}
+if(low.includes('show my memory')){renderMemory();return reply(get('memory',[]).length?get('memory',[]).map((x,i)=>(i+1)+'. '+x).join('\\n'):'Your local memory is empty.')}
+if(low.includes('approval')){renderApprovals();const a=get('approvals',[]);return reply(a.length?a.map(x=>x.title+' — '+x.status).join('\\n'):'There are no pending approvals.')}
+if(low.includes('caption'))return createDraft('caption');
+if(low.includes('listing')||low.includes('marketplace'))return createDraft('listing');
+if(low.includes('business workspace'))return reply('Business workspace: use Product content workspace to prepare a listing or sales caption. Later stages will add inventory, orders, delivery calculations and customer service.');
+reply("I can help with that once the online AI brain is connected. For now, try “help”, “remember …”, “make a product caption”, or “create a marketplace listing”.");
+}
+function createDraft(type){const p=$('product').value.trim(),price=$('price').value.trim(),d=$('details').value.trim();if(!p){reply('Please enter a product name first. I will not guess the product details.');$('product').focus();return}
+let body=type==='caption'?`${p}\\n${price?'Price: ¥'+price+'\\n':''}${d?d+'\\n':''}Available in Tokyo, Saitama, Chiba and Kanagawa. Delivery details can be confirmed by message.\\n\\nPlease message us for details or to arrange a viewing.`:`Title: ${p}\\nPrice: ${price?'¥'+price:'Not provided'}\\nDescription: ${d||'Details not provided — please add verified condition and specifications.'}\\nDelivery: Tokyo, Saitama, Chiba and Kanagawa (confirm location and fee).`;
+makeApproval(type==='caption'?'Product caption draft':'Marketplace listing draft',body)}
+$('send').onclick=()=>{runCommand($('message').value);$('message').value=''};$('message').addEventListener('keydown',e=>{if(e.key==='Enter')$('send').click()});
+document.querySelectorAll('[data-cmd]').forEach(b=>b.onclick=()=>runCommand(b.dataset.cmd));
+$('caption').onclick=()=>createDraft('caption');$('listing').onclick=()=>createDraft('listing');
+$('remember').onclick=()=>{let v=$('memoryInput').value.trim();if(!v)return;let m=get('memory',[]);m.unshift(v);put('memory',m);$('memoryInput').value='';renderMemory();reply('Saved locally on this device.')};
+function renderMemory(){let m=get('memory',[]);$('memoryList').innerHTML='';if(!m.length){$('memoryList').textContent='No saved memories.';return}m.forEach((x,i)=>{let d=document.createElement('div');d.className='item';d.textContent=x;let b=document.createElement('button');b.className='ghost';b.textContent='Delete';b.onclick=()=>{m.splice(i,1);put('memory',m);renderMemory()};d.appendChild(b);$('memoryList').appendChild(d)});let clear=document.createElement('button');clear.className='ghost';clear.textContent='Clear all local memory';clear.onclick=()=>{if(confirm('Delete all JARVIS local memories?')){put('memory',[]);renderMemory()}};$('memoryList').appendChild(clear)}
+function renderApprovals(){let a=get('approvals',[]);$('approvals').innerHTML='';if(!a.length){$('approvals').textContent='No pending approvals.';return}a.forEach(x=>{let box=document.createElement('div');box.className='item';let t=document.createElement('b');t.textContent=x.title;let p=document.createElement('p');p.textContent=x.body;let s=document.createElement('div');s.className='small';s.textContent=x.status;let del=document.createElement('button');del.className='ghost';del.textContent='Remove draft';del.onclick=()=>{put('approvals',get('approvals',[]).filter(y=>y.id!==x.id));renderApprovals()};box.append(t,p,s,del);$('approvals').appendChild(box)})}
+$('clearChat').onclick=()=>{$('chatlog').innerHTML='';reply('Chat cleared. Local memories and drafts are unchanged.')};
+$('speak').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(lastReply))}else alert('Text-to-speech is not supported in this browser.')};
+$('voice').onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$('voiceStatus').textContent='Voice input is not supported in this browser. Use the keyboard or try Chrome.';return}const r=new SR();r.lang='en-US';r.onstart=()=>$('voiceStatus').textContent='Listening…';r.onresult=e=>{const t=e.results[0][0].transcript;$('message').value=t;runCommand(t);$('message').value=''};r.onerror=e=>$('voiceStatus').textContent='Voice input issue: '+e.error;r.onend=()=>$('voiceStatus').textContent='Voice recognition ended.';r.start()};
+$('privacyBtn').onclick=()=>alert('Privacy in Stage 1: memories and drafts are stored in this browser on this device using localStorage. This is not encrypted storage. Do not save passwords, identity documents, payment details or other highly sensitive information here. Clearing browser site data may erase this information.');
+renderMemory();renderApprovals();
+if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
