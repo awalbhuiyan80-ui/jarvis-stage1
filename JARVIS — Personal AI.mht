@@ -1,0 +1,149 @@
+From: <Saved by Blink>
+Snapshot-Content-Location: https://awalbhuiyan80-ui.github.io/jarvis-stage1/?utm_source=chatgpt.com
+Subject: =?utf-8?Q?JARVIS=20=E2=80=94=20Personal=20AI?=
+Date: Thu, 10 Dec 2026 09:47:32 GMT
+MIME-Version: 1.0
+Content-Type: multipart/related;
+	type="text/html";
+	boundary="----MultipartBoundary--KwDGl9jzBsMrB414qT2sx1YjmSj6QWsMPlijEwCzdd----"
+
+
+------MultipartBoundary--KwDGl9jzBsMrB414qT2sx1YjmSj6QWsMPlijEwCzdd----
+Content-Type: text/html
+Content-ID: <frame-AD1721290E30E80180DF3ECCA19A4502@mhtml.blink>
+Content-Transfer-Encoding: binary
+Content-Location: https://awalbhuiyan80-ui.github.io/jarvis-stage1/?utm_source=chatgpt.com
+
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><link rel="stylesheet" type="text/css" href="cid:css-342c0ef5-5961-4e20-9048-dec6ad7e76dd@mhtml.blink" />
+
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>JARVIS — Personal AI</title>
+<link rel="manifest" href="https://awalbhuiyan80-ui.github.io/jarvis-stage1/manifest.webmanifest">
+
+</head>
+<body>
+<header><div><div class="brand">JARVIS</div><div class="sub">PERSONAL AI · STAGE 1</div></div><button class="ghost" id="privacyBtn">Privacy</button></header>
+<main>
+<div class="orb-wrap"><div class="orb"><span>J</span></div></div>
+<h1>Good to see you.</h1><p class="center">Your personal command centre is ready.</p>
+<section class="card">
+<h2>Talk to JARVIS</h2>
+<div class="chatlog" id="chatlog" aria-live="polite"><div class="msg jarvis">Hello. I'm JARVIS. Stage 1 is running on this device. Try “help”, “make a caption”, or “remember …”.</div></div>
+<div class="row"><input id="message" placeholder="Type a command…" autocomplete="off"><button id="send">Send</button></div>
+<div class="row" style="margin-top:9px"><button class="secondary" id="voice">🎙 Voice</button><button class="secondary" id="speak">🔊 Read reply</button><button class="ghost" id="clearChat">Clear chat</button></div>
+<p class="small" id="voiceStatus">Voice recognition depends on Android browser support and may require internet.</p>
+</section>
+<section class="card">
+<h2>Quick actions</h2>
+<div class="grid">
+<button class="tile" data-cmd="help"><b>✦ Assistant help</b><span>See available commands</span></button>
+<button class="tile" data-cmd="make a product caption"><b>▣ Product caption</b><span>Prepare a sales post</span></button>
+<button class="tile" data-cmd="create a marketplace listing"><b>◇ Marketplace listing</b><span>Draft a listing</span></button>
+<button class="tile" data-cmd="show my approvals"><b>✓ Approval centre</b><span>Review pending actions</span></button>
+<button class="tile" data-cmd="show my memory"><b>◉ My memory</b><span>View saved preferences</span></button>
+<button class="tile" data-cmd="business workspace"><b>▤ Business workspace</b><span>Shop assistant tools</span></button>
+</div>
+</section>
+<section class="card" id="workspace">
+<h2>Product content workspace</h2>
+<label class="small">Product name / model</label><input id="product" placeholder="e.g. Iris Ohyama refrigerator">
+<label class="small">Price (JPY)</label><input id="price" placeholder="e.g. 14000" inputmode="numeric">
+<label class="small">Known condition / details</label><textarea id="details" placeholder="Only enter details you have verified."></textarea>
+<div class="row" style="margin-top:10px"><button id="caption">Create caption draft</button><button class="secondary" id="listing">Create listing draft</button></div>
+<p class="small">Drafts are generated from the information you enter. JARVIS will not invent missing specifications.</p>
+</section>
+<section class="card">
+<h2>Approval centre</h2><p class="small">Nothing is published or sent automatically in Stage 1. Draft an action and review it here.</p>
+<div id="approvals">No pending approvals.</div>
+</section>
+<section class="card">
+<h2>Local memory</h2>
+<div class="row"><input id="memoryInput" placeholder="Tell JARVIS to remember…"><button id="remember">Save</button></div>
+<div id="memoryList" class="small" style="margin-top:10px">No saved memories.</div>
+</section>
+</main>
+<footer>JARVIS Stage 1 · Local prototype · Not connected to social accounts</footer>
+
+</body></html>
+------MultipartBoundary--KwDGl9jzBsMrB414qT2sx1YjmSj6QWsMPlijEwCzdd----
+Content-Type: text/css
+Content-Transfer-Encoding: binary
+Content-Location: cid:css-342c0ef5-5961-4e20-9048-dec6ad7e76dd@mhtml.blink
+
+@charset "utf-8";
+
+:root { color-scheme: dark; --bg: #090d18; --panel: #111a2b; --line: #26344d; --muted: #9aabc5; --blue: #6ca8ff; --cyan: #66e0df; }
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; background: radial-gradient(circle at 50% -10%, rgb(32, 54, 92) 0px, rgb(9, 13, 24) 48%); font: 15px system-ui, -apple-system, "Segoe UI", sans-serif; color: rgb(238, 244, 255); min-height: 100vh; }
+
+header { padding: 22px 18px 14px; display: flex; align-items: center; justify-content: space-between; max-width: 760px; margin: auto; }
+
+.brand { font-weight: 800; letter-spacing: 0.18em; font-size: 19px; }
+
+.sub { font-size: 11px; color: var(--muted); letter-spacing: 0.12em; }
+
+main { max-width: 760px; margin: auto; padding: 8px 16px 40px; }
+
+.orb-wrap { display: flex; justify-content: center; padding: 12px 0px 20px; }
+
+.orb { width: 118px; height: 118px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(195, 248, 255), rgb(74, 156, 233) 28%, rgb(36, 62, 119) 58%, rgb(16, 24, 45) 75%); box-shadow: rgba(67, 140, 232, 0.467) 0px 0px 30px, rgba(67, 140, 232, 0.2) 0px 0px 80px; display: grid; place-items: center; border: 1px solid rgba(155, 220, 255, 0.533); }
+
+.orb span { font-size: 35px; font-weight: 300; color: rgb(7, 19, 41); }
+
+h1 { font-size: 25px; text-align: center; margin: 0px 0px 5px; }
+
+.center { text-align: center; color: var(--muted); margin: 0px 0px 20px; }
+
+.card { background: rgba(17, 26, 43, 0.937); border: 1px solid var(--line); border-radius: 18px; padding: 15px; margin: 12px 0px; box-shadow: rgba(0, 0, 0, 0.2) 0px 12px 35px; }
+
+.card h2 { font-size: 15px; margin: 0px 0px 12px; color: rgb(220, 234, 255); }
+
+.row { display: flex; gap: 9px; align-items: center; }
+
+.row > * { min-width: 0px; }
+
+input, textarea, select { width: 100%; background: rgb(9, 18, 34); border: 1px solid rgb(48, 65, 94); border-radius: 12px; padding: 12px; color: rgb(255, 255, 255); font: inherit; outline: none; }
+
+textarea { resize: vertical; min-height: 76px; }
+
+button { border: 0px; border-radius: 12px; padding: 11px 14px; background: linear-gradient(135deg, rgb(76, 145, 239), rgb(52, 113, 200)); color: white; font-weight: 700; font-size: 13px; cursor: pointer; }
+
+button.secondary { background: rgb(32, 45, 67); border: 1px solid rgb(53, 73, 102); }
+
+button.ghost { background: transparent; border: 1px solid rgb(53, 73, 102); color: rgb(207, 225, 255); }
+
+button:disabled { opacity: 0.45; }
+
+.small { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+.chatlog { height: 210px; overflow: auto; background: rgb(9, 18, 34); border: 1px solid rgb(38, 54, 80); border-radius: 12px; padding: 10px; margin-bottom: 10px; }
+
+.msg { padding: 9px 11px; border-radius: 12px; margin: 7px 0px; max-width: 90%; white-space: pre-wrap; line-height: 1.4; }
+
+.user { background: rgb(36, 75, 125); margin-left: auto; }
+
+.jarvis { background: rgb(26, 41, 64); }
+
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+
+.tile { background: rgb(13, 23, 40); border: 1px solid rgb(43, 61, 89); border-radius: 13px; padding: 12px; text-align: left; }
+
+.tile b { display: block; margin-bottom: 4px; }
+
+.tile span { font-size: 11px; color: var(--muted); }
+
+.item { padding: 10px; border: 1px solid rgb(42, 58, 84); border-radius: 12px; margin: 8px 0px; background: rgb(11, 20, 36); }
+
+.item p { white-space: pre-wrap; margin: 7px 0px; }
+
+.tag { font-size: 10px; color: rgb(155, 220, 255); letter-spacing: 0.1em; }
+
+footer { text-align: center; color: rgb(113, 131, 158); font-size: 11px; padding: 15px; }
+
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(3, 1fr); }
+}
+------MultipartBoundary--KwDGl9jzBsMrB414qT2sx1YjmSj6QWsMPlijEwCzdd------
